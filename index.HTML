@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Organic Rose Flower Animation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0e1726, #050a12);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            perspective: 1200px;
+        }
+
+        /* Pure Setup Ka Container */
+        .flower-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: floating-garden 5s ease-in-out infinite;
+        }
+
+        /* --- GREEN STEM & LEAVES (Dandi aur Pattiyan) --- */
+        .stem-line {
+            width: 8px;
+            height: 240px;
+            background: linear-gradient(to bottom, #2d6a4f, #1b4332);
+            border-radius: 4px;
+            position: relative;
+            transform-origin: bottom center;
+            animation: grow-stem 2.5s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+
+        .side-leaf {
+            position: absolute;
+            width: 45px;
+            height: 25px;
+            background: linear-gradient(to right, #52b788, #2d6a4f);
+            border-radius: 0px 25px 0px 25px;
+            z-index: 1;
+            top: 80px;
+            left: 5px;
+            transform-origin: left bottom;
+            transform: scale(0);
+            animation: reveal-leaves 2s 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .side-leaf.right {
+            left: -42px;
+            top: 130px;
+            border-radius: 25px 0px 25px 0px;
+            background: linear-gradient(to left, #52b788, #2d6a4f);
+            transform-origin: right bottom;
+        }
+
+        /* --- THE FLOWER HEAD (Gulab Ka Phool) --- */
+        .flower-head {
+            position: absolute;
+            top: -70px;
+            width: 80px;
+            height: 80px;
+            transform-style: preserve-3d;
+            z-index: 10;
+        }
+
+        /* Glowing Center Bud */
+        .flower-heart {
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ffb703, #fb8500);
+            border-radius: 50%;
+            z-index: 20;
+            box-shadow: 0 0 25px rgba(251, 133, 0, 0.8);
+            transform: scale(0);
+            animation: show-heart 2s 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Base Petal Properties */
+        .petal {
+            position: absolute;
+            left: 25px;
+            top: 0;
+            width: 30px;
+            height: 60px;
+            background: linear-gradient(to top, #ff4d6d, #ff85a1);
+            border-radius: 50% 50% 30% 30%;
+            transform-origin: bottom center;
+            opacity: 0;
+        }
+
+        /* Outer Petals Layer */
+        .outer-petal {
+            width: 38px;
+            height: 70px;
+            left: 21px;
+            top: -10px;
+            background: linear-gradient(to top, #c9184a, #ff4d6d);
+            animation: bloom-outer-layer 3s 0.8s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Inner Petals Layer */
+        .inner-petal {
+            width: 26px;
+            height: 48px;
+            left: 27px;
+            top: 8px;
+            background: linear-gradient(to top, #ff758f, #ffb3c1);
+            animation: bloom-inner-layer 2.5s 1.4s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Petal Angles */
+        .deg-0   { --r: 0deg; }    .deg-45  { --r: 45deg; }
+        .deg-90  { --r: 90deg; }   .deg-135 { --r: 135deg; }
+        .deg-180 { --r: 180deg; }  .deg-225 { --r: 225deg; }
+        .deg-270 { --r: 270deg; }  .deg-315 { --r: 315deg; }
+
+        /* --- ANIMATION KEYFRAMES --- */
+
+        /* Stem Growth */
+        @keyframes grow-stem {
+            0% { transform: scaleY(0); }
+            100% { transform: scaleY(1); }
+        }
+
+        /* Outer Petals Opening (With 3D tilt) */
+        @keyframes bloom-outer-layer {
+            0% { transform: rotate(var(--r)) scale(0); opacity: 0; }
+            100% { transform: rotate(var(--r)) translateY(-12px) rotateX(30deg) scale(1); opacity: 0.95; }
+        }
+
+        /* Inner Petals Opening */
+        @keyframes bloom-inner-layer {
+            0% { transform: rotate(var(--r)) scale(0); opacity: 0; }
+            100% { transform: rotate(var(--r)) scale(1); opacity: 1; }
+        }
+
+        /* Heart Core Pop */
+        @keyframes show-heart {
+            100% { transform: scale(1); }
+        }
+
+        /* Leaves Pop */
+        @keyframes reveal-leaves {
+            100% { transform: scale(1) rotate(12deg); }
+        }
+
+        /* Gentle Swaying/Floating Motion */
+        @keyframes floating-garden {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1.5deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower-wrapper">
+        <!-- The Flower Head Structure -->
+        <div class="flower-head">
+            <!-- Outer Layer Petals (Bahar ki pankhudiya) -->
+            <div class="petal outer-petal deg-0"></div>
+            <div class="petal outer-petal deg-45"></div>
+            <div class="petal outer-petal deg-90"></div>
+            <div class="petal outer-petal deg-135"></div>
+            <div class="petal outer-petal deg-180"></div>
+            <div class="petal outer-petal deg-225"></div>
+            <div class="petal outer-petal deg-270"></div>
+            <div class="petal outer-petal deg-315"></div>
+
+            <!-- Inner Layer Petals (Andar ki pankhudiya) -->
+            <div class="petal inner-petal deg-0"></div>
+            <div class="petal inner-petal deg-45"></div>
+            <div class="petal inner-petal deg-90"></div>
+            <div class="petal inner-petal deg-135"></div>
+            <div class="petal inner-petal deg-180"></div>
+            <div class="petal inner-petal deg-225"></div>
+            <div class="petal inner-petal deg-270"></div>
+            <div class="petal inner-petal deg-315"></div>
+
+            <!-- Glowing Center Bud -->
+            <div class="flower-heart"></div>
+        </div>
+
+        <!-- The Stem and Leaves (Dandi) -->
+        <div class="stem-line">
+            <div class="side-leaf left"></div>
+            <div class="side-leaf right"></div>
+        </div>
+    </div>
+
+</body>
+</html>
